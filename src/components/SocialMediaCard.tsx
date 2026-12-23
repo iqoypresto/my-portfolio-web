@@ -1,32 +1,43 @@
 import type { IconType } from "react-icons";
 import { RxArrowTopRight } from "react-icons/rx";
 
-interface SocialMediaCardType {
-    title: string;
-    text: string;
-    href: string;
-    icon: IconType;
+interface SocialMediaCardProps {
+  title: string;
+  handle: string;
+  text: string;
+  href: string;
+  icon: IconType;
 }
 
-export default function SocialMediaCard({title, text, href, icon: Icon}: SocialMediaCardType) {
+export default function SocialMediaCard({
+  title,
+  handle,
+  text,
+  href,
+  icon: Icon,
+}: SocialMediaCardProps) {
   return (
-    <div className="bg-white p-12 drop-shadow-md rounded-xl flex justify-between gap-6">
-      <div className="flex items-center">
-        <div className="w-16 aspect-square h-16 bg-gray-200 rounded-full p-3">
-          <Icon className="w-full h-full object-cover " />
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group flex items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-[0_14px_30px_-18px_rgba(79,70,229,0.3)]"
+    >
+      <div className="flex items-start gap-4">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-800 transition-colors group-hover:border-indigo-200 group-hover:bg-indigo-50 group-hover:text-indigo-600">
+          <Icon className="h-5 w-5" aria-hidden="true" />
+        </div>
+        <div>
+          <p className="font-semibold text-slate-900">{title}</p>
+          <p className="font-mono text-xs text-indigo-600">{handle}</p>
+          <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{text}</p>
         </div>
       </div>
-      <div className="flex flex-col gap-1">
-        <div className="font-semibold">{title}</div>
-        <p className="text-gray-600 text-[16px]">
-          {text}
-        </p>
-      </div>
-      <div className="flex items-center">
-        <a href={href} target="__blank" rel="noopener noreferrer" className="aspect-square w-8 h-8">
-          <RxArrowTopRight className="w-full h-full object-cover text-indigo-600" />
-        </a>
-      </div>
-    </div>
+
+      <RxArrowTopRight
+        className="h-5 w-5 shrink-0 text-slate-400 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-indigo-600"
+        aria-hidden="true"
+      />
+    </a>
   );
 }

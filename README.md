@@ -1,75 +1,37 @@
-# React + TypeScript + Vite
+# Muhammad Rifqi Maulana — Portfolio Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A minimalist, interactive developer portfolio showcasing full-stack projects, technical architecture highlights, and contact options.
 
-Currently, two official plugins are available:
+## Featured Projects
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. **ArchiStudio** — Construction project management & field reporting platform (Freelance, private internal system). Express 5, TypeScript, Prisma 6, PostgreSQL, Next.js 16, Google Drive API v3, Sharp, pdfmake, and 126 automated test suites.
+2. **Popo Laundry** — Multi-outlet laundry operations & back-office platform (Team project — owned Super Admin & Outlet Admin surfaces across backend and frontend).
+3. **Arena Hub** — Padel court booking & venue management platform with dynamic slot availability, anti double-booking transactions, and payment proof verification.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- **Framework:** React 19 + TypeScript + Vite
+- **Styling:** Tailwind CSS v4 (`Plus Jakarta Sans` + `JetBrains Mono`)
+- **Motion & Interaction:** Framer Motion (`<MotionConfig reducedMotion="user">`)
+- **Icons:** `react-icons`
 
-Note: This will impact Vite dev & build performances.
+## Local Development
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Build & Quality Check
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run lint
+npm run build
 ```
+
+## Updating Content
+
+All portfolio copy, CV link, WhatsApp contact, skills, journey items, and case studies live in:
+
+- `src/data/portfolio.ts` (profile, CV URL, WhatsApp, skills, journey, socials)
+- `src/data/projects.ts` (project case studies, metrics, repos, live URLs)

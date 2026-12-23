@@ -1,69 +1,62 @@
+import { motion, useScroll, useSpring } from "framer-motion";
+import { useRef } from "react";
 import JourneyCard from "../../../components/JourneyCard";
-import SectionTitle from "../../../components/SectionTitle";
+import Reveal from "../../../components/Reveal";
+import SectionHeader from "../../../components/SectionHeader";
+import { JOURNEY } from "../../../data/portfolio";
 
 export default function ExperienceSection() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start 75%", "end 70%"],
+  });
+  const lineScaleY = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+  });
+
   return (
-    <div className="flex justify-center py-25">
-      <div className="w-full max-w-7xl mx-4">
-        <div className="flex flex-col items-center">
-          <SectionTitle title="My Journey" />
-          <div className="flex flex-col gap-12 items-center w-full">
-            <p className="text-gray-600">
-              A quick overview of my academic and professional development
-              journey.
-            </p>
-            <JourneyCard
-              imageUrl="./mks-coding.jpeg"
-              title="Makassar Coding"
-              role="Full Stack Development Bootcamp"
-              yearRange="2021 - 2021"
-              details={[
-                "Completed an intensive Full Stack Development Bootcamp.",
-                "Learned programming fundamentals using Python.",
-                "Developed web applications with the Flask framework.",
-                "Built and managed cloud-based databases using Firebase.",
-                "Gained hands-on experience through practical projects and collaborative learning.",
-              ]}
-            />
-            <JourneyCard
-              imageUrl="./unhas.png"
-              title="Hasanuddin University"
-              role="Information Technology Student"
-              yearRange="2022 - 2025"
-              details={[
-                "Studied core concepts of Information Technology, including programming, databases, software engineering, and computer systems.",
-                "Participated in academic projects that strengthened problem-solving and analytical thinking skills.",
-                "Built a solid foundation in modern software development practices and teamwork.",
-              ]}
-            />
-            <JourneyCard
-              imageUrl="./esa-unggul.png"
-              title="Esa Unggul University"
-              role="Information Technology Student"
-              yearRange="2025 - Present"
-              details={[
-                "Continuing studies in Information Technology while focusing on practical software development skills.",
-                "Expanding knowledge in web technologies, application architecture, and modern development workflows.",
-                "Actively building personal projects and improving technical expertise beyond academic requirements.",
-              ]}
-            />
-            <JourneyCard
-              imageUrl="./purwadhika.png"
-              title="Purwadhika Digital Technology School"
-              role="Job Connector Full Stack Web Developer Program"
-              yearRange="2026 - Present"
-              details={[
-                "Enrolled in the Job Connector Full Stack Web Developer Program with a strong focus on modern web technologies.",
-                "Developed frontend applications using TypeScript and React.",
-                "Consumed RESTful APIs using Axios and backendless services during the frontend development modules.",
-                "Progressed to backend development by designing and building REST APIs with Express.js.",
-                "Worked with PostgreSQL for relational database management and backend integration.",
-                "Learned how to develop complete full stack applications from frontend interfaces to backend services and databases.",
-              ]}
-            />
+    <section
+      id="journey"
+      className="scroll-mt-20 border-b border-slate-200/70 bg-white py-20 sm:py-24"
+    >
+      <div className="mx-auto max-w-4xl px-4 sm:px-6">
+        <Reveal>
+          <SectionHeader
+            index="03"
+            eyebrow="Journey"
+            title="Recent experience & education."
+            description="Ordered from most recent — click any item to expand or collapse highlights."
+          />
+        </Reveal>
+
+        <div ref={containerRef} className="relative mt-14 pl-7 sm:pl-10">
+          <div
+            className="absolute bottom-2 left-2.5 top-2 w-[2px] rounded-full bg-slate-200 sm:left-3.5"
+            aria-hidden="true"
+          />
+          <motion.div
+            style={{ scaleY: lineScaleY }}
+            className="absolute bottom-2 left-2.5 top-2 w-[2px] origin-top rounded-full bg-gradient-to-b from-indigo-600 via-violet-500 to-sky-500 sm:left-3.5"
+            aria-hidden="true"
+          />
+
+          <div className="space-y-6">
+            {JOURNEY.map((item, idx) => (
+              <div key={item.id} className="relative">
+                <span
+                  className={`absolute -left-[22px] top-7 h-3.5 w-3.5 rounded-full border-2 border-white shadow-sm sm:-left-[31px] ${
+                    idx === 0 ? "bg-indigo-600 ring-4 ring-indigo-100" : "bg-slate-400"
+                  }`}
+                  aria-hidden="true"
+                />
+                <JourneyCard item={item} defaultExpanded={idx < 2} />
+              </div>
+            ))}
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
