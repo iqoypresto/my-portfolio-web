@@ -1,3 +1,4 @@
+import { MotionConfig } from "framer-motion";
 import Navbar from "./components/Navbar";
 import {
   AboutSection,
@@ -10,16 +11,18 @@ import {
 
 export default function App() {
   return (
-    <div id="home" className="text-black">
-      <Navbar />
-      <HeroSection />
-      <div className=" bg-gray-50">
-        <AboutSection />
-        <SkillsSection />
-        <ExperienceSection />
-        <WorkSection />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-[#fafafa] text-slate-900">
+        <Navbar />
+        <main>
+          <HeroSection />
+          <AboutSection />
+          <SkillsSection />
+          <ExperienceSection />
+          <WorkSection />
+        </main>
         <FooterSection />
       </div>
-    </div>
+    </MotionConfig>
   );
 }
